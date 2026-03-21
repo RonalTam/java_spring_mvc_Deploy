@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{layout :: layout(content=~{::main})}">
+<head>
+    <title>Đặt hàng thành công</title>
+</head>
+<body>
+<main>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card shadow-lg text-center">
+                    <div class="card-body py-5">
+                        <div class="mb-4">
+                            <i class="bi bi-check-circle-fill text-success" style="font-size: 5rem;"></i>
+                        </div>
+                        <h1 class="text-success mb-3">Đặt hàng thành công!</h1>
+                        <p class="lead text-muted mb-4">
+                            Cảm ơn bạn đã đặt hàng. Chúng tôi sẽ liên hệ với bạn sớm nhất.
+                        </p>
+
+                        <div class="alert alert-info text-start">
+                            <h6><i class="bi bi-info-circle"></i> Thông tin đơn hàng</h6>
+                            <p class="mb-1"><strong>Trạng thái:</strong> Đang chờ xử lý</p>
+                            <p class="mb-0"><strong>Thanh toán:</strong> COD (Thanh toán khi nhận hàng)</p>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <a th:href="@{/shop/orders}" class="btn btn-primary btn-lg">
+                                <i class="bi bi-box"></i> Xem đơn hàng của tôi
+                            </a>
+                            <a th:href="@{/shop/products}" class="btn btn-outline-secondary">
+                                <i class="bi bi-arrow-left"></i> Tiếp tục mua sắm
+                            </a>
+                            <a th:href="@{/}" class="btn btn-outline-primary">
+                                <i class="bi bi-house"></i> Về trang chủ
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

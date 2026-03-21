@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{layout :: layout(content=~{::main})}">
+<head>
+    <title th:text="${pageTitle}">Quản lý sản phẩm</title>
+</head>
+<body>
+<main>
+    <div class="container-fluid">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1><i class="bi bi-box-seam"></i> Quản lý sản phẩm</h1>
+            <a th:href="@{/admin/products/add}" class="btn btn-primary">
+                <i class="bi bi-plus-circle"></i> Thêm sản phẩm mới
+            </a>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="table-light">
+                            <tr>
+                                <th>ID</th>
+                                <th>Hình ảnh</th>
+                                <th>Tên sản phẩm</th>
+                                <th>Danh mục</th>
+                                <th>Giá</th>
+                                <th>Số lượng</th>
+                                <th>Nổi bật</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="product : ${products}">
+                                <td th:text="${product.id}">1</td>
+                                <td>
+                                    <img th:if="${product.thumbnail != null}"
+                                         th:src="${product.thumbnail}"
+                                         class="img-thumbnail"
+                                         style="width: 60px; height: 60px; object-fit: cover;">
+                                </td>
+                                <td th:text="${product.name}">Sản phẩm</td>
+                                <td>
+                                    <span class="badge bg-info" th:text="${product.category?.name}">Danh mục</span>
+                                </td>
+                                <td th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT')} + ' đ'">0 đ</td>
+                                <td>
+                                    <span th:if="${product.quantity > 0}" class="badge bg-success" th:text="${product.quantity}">0</span>
+                                    <span th:if="${product.quantity <= 0}" class="badge bg-danger">Hết hàng</span>
+                                </td>
+                                <td>
+                                    <i th:if="${product.featured}" class="bi bi-star-fill text-warning"></i>
+                                    <i th:unless="${product.featured}" class="bi bi-star text-muted"></i>
+                                </td>
+                                <td>
+                                    <a th:href="@{/admin/products/edit/{id}(id=${product.id})}"
+                                       class="btn btn-sm btn-outline-primary">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <form th:action="@{/admin/products/delete/{id}(id=${product.id})}"
+                                          method="post" class="d-inline"
+                                          onsubmit="return confirm('Bạn có chắc muốn xóa sản phẩm này?')">
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-3">
+            <a th:href="@{/admin}" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left"></i> Quay lại Dashboard
+            </a>
+        </div>
+    </div>
+</main>
+</body>
+</html>

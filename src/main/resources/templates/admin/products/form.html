@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{layout :: layout(content=~{::main})}">
+<head>
+    <title th:text="${pageTitle}">Form sản phẩm</title>
+</head>
+<body>
+<main>
+    <div class="container">
+        <h1 class="mb-4">
+            <i class="bi bi-box-seam"></i>
+            <span th:text="${product.id != null} ? 'Sửa sản phẩm' : 'Thêm sản phẩm mới'">Form sản phẩm</span>
+        </h1>
+
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <form th:action="@{/admin/products/save}" th:object="${product}" method="post">
+                            <input type="hidden" th:field="*{id}">
+
+                            <div class="mb-3">
+                                <label for="name" class="form-label">
+                                    Tên sản phẩm <span class="text-danger">*</span>
+                                </label>
+                                <input type="text" class="form-control" id="name"
+                                       th:field="*{name}"
+                                       th:classappend="${#fields.hasErrors('name')} ? 'is-invalid'"
+                                       required>
+                                <div class="invalid-feedback" th:if="${#fields.hasErrors('name')}"
+                                     th:errors="*{name}"></div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="categoryId" class="form-label">
+                                    Danh mục <span class="text-danger">*</span>
+                                </label>
+                                <select class="form-select" id="categoryId" th:field="*{category.id}" required>
+                                    <option value="">-- Chọn danh mục --</option>
+                                    <option th:each="cat : ${categories}"
+                                            th:value="${cat.id}"
+                                            th:text="${cat.name}">Danh mục</option>
+                                </select>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="price" class="form-label">
+                                        Giá (VNĐ) <span class="text-danger">*</span>
+                                    </label>
+                                    <input type="number" class="form-control" id="price"
+                                           th:field="*{price}"
+                                           th:classappend="${#fields.hasErrors('price')} ? 'is-invalid'"
+                                           min="0" required>
+                                    <div class="invalid-feedback" th:if="${#fields.hasErrors('price')}"
+                                         th:errors="*{price}"></div>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label for="quantity" class="form-label">
+                                        Số lượng <span class="text-danger">*</span>
+                                    </label>
+                                    <input type="number" class="form-control" id="quantity"
+                                           th:field="*{quantity}"
+                                           th:classappend="${#fields.hasErrors('quantity')} ? 'is-invalid'"
+                                           min="0" required>
+                                    <div class="invalid-feedback" th:if="${#fields.hasErrors('quantity')}"
+                                         th:errors="*{quantity}"></div>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="thumbnail" class="form-label">URL Hình ảnh</label>
+                                <input type="url" class="form-control" id="thumbnail"
+                                       th:field="*{thumbnail}"
+                                       placeholder="https://example.com/image.jpg">
+                                <small class="text-muted">Nhập URL hình ảnh từ internet</small>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="description" class="form-label">Mô tả</label>
+                                <textarea class="form-control" id="description" rows="4"
+                                          th:field="*{description}"></textarea>
+                            </div>
+
+                            <div class="mb-3 form-check">
+                                <input type="checkbox" class="form-check-input" id="featured"
+                                       th:field="*{featured}">
+                                <label class="form-check-label" for="featured">
+                                    <i class="bi bi-star"></i> Sản phẩm nổi bật
+                                </label>
+                            </div>
+
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <i class="bi bi-check-circle"></i> Lưu sản phẩm
+                                </button>
+                                <a th:href="@{/admin/products}" class="btn btn-outline-secondary">
+                                    <i class="bi bi-x-circle"></i> Hủy
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0"><i class="bi bi-info-circle"></i> Hướng dẫn</h5>
+                    </div>
+                    <div class="card-body">
+                        <h6>Lấy URL hình ảnh:</h6>
+                        <ol class="small">
+                            <li>Truy cập <a href="https://unsplash.com" target="_blank">Unsplash.com</a></li>
+                            <li>Tìm hình ảnh phù hợp</li>
+                            <li>Click chuột phải → Copy image address</li>
+                            <li>Paste vào ô "URL Hình ảnh"</li>
+                        </ol>
+                        <hr>
+                        <div class="alert alert-warning small mb-0">
+                            <i class="bi bi-exclamation-triangle"></i>
+                            Các trường có dấu <span class="text-danger">*</span> là bắt buộc
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

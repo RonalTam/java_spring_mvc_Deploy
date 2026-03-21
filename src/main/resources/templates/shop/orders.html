@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{layout :: layout(content=~{::main})}">
+<head>
+    <title th:text="${pageTitle}">Đơn hàng của tôi</title>
+</head>
+<body>
+<main>
+    <div class="container">
+        <h1 class="mb-4 text-primary">
+            <i class="bi bi-box"></i> Đơn hàng của tôi
+        </h1>
+
+        <div th:if="${orders.isEmpty()}" class="alert alert-info">
+            <i class="bi bi-info-circle"></i> Bạn chưa có đơn hàng nào.
+            <a th:href="@{/shop/products}" class="alert-link">Mua sắm ngay</a>
+        </div>
+
+        <div th:unless="${orders.isEmpty()}">
+            <div class="card shadow-sm mb-3" th:each="order : ${orders}">
+                <div class="card-header bg-light">
+                    <div class="row align-items-center">
+                        <div class="col-md-6">
+                            <h5 class="mb-0">
+                                <i class="bi bi-receipt"></i> Đơn hàng:
+                                <span th:text="${order.code}">ORDER-001</span>
+                            </h5>
+                        </div>
+                        <div class="col-md-6 text-md-end">
+                            <span th:if="${order.status == 'PENDING'}" class="badge bg-warning">Chờ xử lý</span>
+                            <span th:if="${order.status == 'PROCESSING'}" class="badge bg-info">Đang xử lý</span>
+                            <span th:if="${order.status == 'SHIPPED'}" class="badge bg-primary">Đang giao</span>
+                            <span th:if="${order.status == 'DELIVERED'}" class="badge bg-success">Đã giao</span>
+                            <span th:if="${order.status == 'CANCELLED'}" class="badge bg-danger">Đã hủy</span>
+                            <span th:if="${order.status != 'PENDING' and order.status != 'PROCESSING' and order.status != 'SHIPPED' and order.status != 'DELIVERED' and order.status != 'CANCELLED'}" class="badge bg-secondary" th:text="${order.status}">Unknown</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p class="mb-2">
+                                <strong><i class="bi bi-person"></i> Người nhận:</strong>
+                                <span th:text="${order.customerName}">Nguyễn Văn A</span>
+                            </p>
+                            <p class="mb-2">
+                                <strong><i class="bi bi-telephone"></i> Điện thoại:</strong>
+                                <span th:text="${order.customerPhone}">0123456789</span>
+                            </p>
+                            <p class="mb-0">
+                                <strong><i class="bi bi-geo-alt"></i> Địa chỉ:</strong>
+                                <span th:text="${order.customerAddress}">123 ABC Street</span>
+                            </p>
+                        </div>
+                        <div class="col-md-6 text-md-end">
+                            <p class="mb-2">
+                                <strong><i class="bi bi-calendar"></i> Ngày đặt:</strong>
+                                <span th:text="${#temporals.format(order.createdAt, 'dd/MM/yyyy HH:mm')}">01/01/2024</span>
+                            </p>
+                            <p class="mb-0">
+                                <strong><i class="bi bi-cash-coin"></i> Tổng tiền:</strong>
+                                <span class="text-primary fs-5"
+                                      th:text="${#numbers.formatDecimal(order.totalAmount, 0, 'COMMA', 0, 'POINT')} + ' đ'">
+                                    0 đ
+                                </span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <h6><i class="bi bi-list"></i> Chi tiết đơn hàng:</h6>
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Sản phẩm</th>
+                                    <th class="text-center">Số lượng</th>
+                                    <th class="text-end">Đơn giá</th>
+                                    <th class="text-end">Thành tiền</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="item : ${order.orderItems}">
+                                    <td th:text="${item.product.name}">Sản phẩm</td>
+                                    <td class="text-center" th:text="${item.quantity}">1</td>
+                                    <td class="text-end"
+                                        th:text="${#numbers.formatDecimal(item.price, 0, 'COMMA', 0, 'POINT')} + ' đ'">
+                                        0 đ
+                                    </td>
+                                    <td class="text-end"
+                                        th:text="${#numbers.formatDecimal(item.price * item.quantity, 0, 'COMMA', 0, 'POINT')} + ' đ'">
+                                        0 đ
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div th:if="${order.note != null and !#strings.isEmpty(order.note)}" class="alert alert-secondary mb-0">
+                        <strong><i class="bi bi-sticky"></i> Ghi chú:</strong>
+                        <span th:text="${order.note}">Ghi chú đơn hàng</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <a th:href="@{/shop/products}" class="btn btn-primary">
+                <i class="bi bi-arrow-left"></i> Tiếp tục mua sắm
+            </a>
+        </div>
+    </div>
+</main>
+</body>
+</html>

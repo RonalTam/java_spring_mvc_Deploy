@@ -15,22 +15,27 @@ public class CategoryServiceImpl implements CategoryService {
     private CategoryRepository categoryRepository;
 
     @Override
-    public List<Category> getAllCategories() {
+    public List<Category> findAll() {
         return categoryRepository.findAll();
     }
 
     @Override
-    public Category getCategoryById(Integer id) {
+    public Category findById(Integer id) {
         return categoryRepository.findById(id).orElse(null);
     }
 
     @Override
-    public Category saveCategory(Category category) {
+    public Category save(Category category) {
         return categoryRepository.save(category);
     }
 
     @Override
-    public void deleteCategory(Integer id) {
+    public void delete(Integer id) {
         categoryRepository.deleteById(id);
+    }
+
+    @Override
+    public void deleteAll() {
+        categoryRepository.deleteAll();
     }
 }

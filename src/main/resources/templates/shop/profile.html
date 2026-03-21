@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{layout :: layout(content=~{::main})}">
+<head>
+    <title th:text="${pageTitle}">Thông tin cá nhân</title>
+</head>
+<body>
+<main>
+    <div class="container">
+        <h1 class="mb-4 text-primary">
+            <i class="bi bi-person-circle"></i> Thông tin cá nhân
+        </h1>
+
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <form th:action="@{/shop/profile/update}" th:object="${user}" method="post">
+                            <input type="hidden" th:field="*{id}">
+
+                            <div class="mb-3">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-control" th:value="*{email}" disabled>
+                                <small class="text-muted">Email không thể thay đổi</small>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="fullName" class="form-label">Họ và tên</label>
+                                <input type="text" class="form-control" id="fullName"
+                                       th:field="*{fullName}" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="phone" class="form-label">Số điện thoại</label>
+                                <input type="tel" class="form-control" id="phone"
+                                       th:field="*{phone}">
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="address" class="form-label">Địa chỉ</label>
+                                <textarea class="form-control" id="address" rows="3"
+                                          th:field="*{address}"></textarea>
+                            </div>
+
+                            <div class="alert alert-info">
+                                <i class="bi bi-info-circle"></i>
+                                Để thay đổi mật khẩu, vui lòng liên hệ quản trị viên
+                            </div>
+
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="bi bi-check-circle"></i> Cập nhật thông tin
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card shadow-sm mb-3">
+                    <div class="card-body">
+                        <h5><i class="bi bi-person-badge"></i> Thông tin tài khoản</h5>
+                        <hr>
+                        <p class="mb-2">
+                            <strong>Email:</strong><br>
+                            <span th:text="${user.email}">email@example.com</span>
+                        </p>
+                        <p class="mb-2">
+                            <strong>Vai trò:</strong><br>
+                            <span class="badge bg-primary" th:text="${user.role}">USER</span>
+                        </p>
+                        <p class="mb-0">
+                            <strong>Ngày tạo:</strong><br>
+                            <span th:text="${#temporals.format(user.createdAt, 'dd/MM/yyyy')}">01/01/2024</span>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5><i class="bi bi-box"></i> Đơn hàng</h5>
+                        <hr>
+                        <a th:href="@{/shop/orders}" class="btn btn-outline-primary w-100">
+                            <i class="bi bi-list-ul"></i> Xem đơn hàng của tôi
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{layout :: layout(content=~{::main})}">
+<head>
+    <title th:text="${pageTitle}">Sửa người dùng</title>
+</head>
+<body>
+<main>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-2 bg-white shadow-sm admin-sidebar">
+                <div class="py-3">
+                    <h5 class="px-3 text-primary"><i class="bi bi-speedometer2"></i> QUẢN TRỊ</h5>
+                    <hr>
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link" th:href="@{/admin}">
+                                <i class="bi bi-house-door"></i> Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" th:href="@{/admin/products}">
+                                <i class="bi bi-box-seam"></i> Sản phẩm
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" th:href="@{/admin/categories}">
+                                <i class="bi bi-grid-3x3"></i> Danh mục
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" th:href="@{/admin/orders}">
+                                <i class="bi bi-cart-check"></i> Đơn hàng
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" th:href="@{/admin/users}">
+                                <i class="bi bi-people"></i> Người dùng
+                            </a>
+                        </li>
+                        <li class="nav-item mt-3">
+                            <a class="nav-link text-muted" th:href="@{/}">
+                                <i class="bi bi-arrow-left"></i> Về trang chủ
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-md-10">
+                <div class="p-4">
+                    <h1 class="mb-4">
+                        <i class="bi bi-person-gear"></i> Sửa thông tin người dùng
+                    </h1>
+
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <form th:action="@{/admin/users/save}" th:object="${user}" method="post">
+                                <input type="hidden" th:field="*{id}">
+                                <input type="hidden" th:field="*{email}">
+                                <input type="hidden" th:field="*{password}">
+                                <input type="hidden" th:field="*{createdAt}">
+
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label class="form-label">Email</label>
+                                            <input type="text"
+                                                   class="form-control bg-light"
+                                                   th:value="*{email}"
+                                                   readonly>
+                                            <small class="text-muted">Email không thể thay đổi</small>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label for="fullName" class="form-label">Họ tên <span class="text-danger">*</span></label>
+                                            <input type="text"
+                                                   class="form-control"
+                                                   id="fullName"
+                                                   th:field="*{fullName}"
+                                                   required
+                                                   placeholder="Nhập họ tên">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label for="phone" class="form-label">Số điện thoại</label>
+                                            <input type="tel"
+                                                   class="form-control"
+                                                   id="phone"
+                                                   th:field="*{phone}"
+                                                   placeholder="Nhập số điện thoại"
+                                                   pattern="[0-9]{10,11}">
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label for="newPassword" class="form-label">Mật khẩu mới</label>
+                                            <input type="password"
+                                                   class="form-control"
+                                                   id="newPassword"
+                                                   name="newPassword"
+                                                   placeholder="Để trống nếu không đổi mật khẩu">
+                                            <small class="text-muted">Chỉ nhập nếu muốn thay đổi mật khẩu</small>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="address" class="form-label">Địa chỉ</label>
+                                    <textarea class="form-control"
+                                              id="address"
+                                              th:field="*{address}"
+                                              rows="3"
+                                              placeholder="Nhập địa chỉ"></textarea>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label for="role" class="form-label">Vai trò <span class="text-danger">*</span></label>
+                                            <select class="form-select"
+                                                    id="role"
+                                                    th:field="*{role}"
+                                                    required>
+                                                <option value="ROLE_USER">USER - Người dùng</option>
+                                                <option value="ROLE_ADMIN">ADMIN - Quản trị viên</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label for="enabled" class="form-label">Trạng thái <span class="text-danger">*</span></label>
+                                            <select class="form-select"
+                                                    id="enabled"
+                                                    th:field="*{enabled}"
+                                                    required>
+                                                <option th:value="true">Kích hoạt</option>
+                                                <option th:value="false">Vô hiệu hóa</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="alert alert-info">
+                                    <i class="bi bi-info-circle"></i>
+                                    <strong>Lưu ý:</strong>
+                                    <ul class="mb-0 mt-2">
+                                        <li>Email không thể thay đổi sau khi tạo tài khoản</li>
+                                        <li>Chỉ nhập mật khẩu mới nếu muốn thay đổi</li>
+                                        <li>Vai trò ADMIN có toàn quyền quản trị hệ thống</li>
+                                        <li>Tài khoản bị vô hiệu hóa sẽ không thể đăng nhập</li>
+                                    </ul>
+                                </div>
+
+                                <div class="d-flex gap-2">
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="bi bi-save"></i> Lưu thay đổi
+                                    </button>
+                                    <a th:href="@{/admin/users}" class="btn btn-outline-secondary">
+                                        <i class="bi bi-x-circle"></i> Hủy
+                                    </a>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>
